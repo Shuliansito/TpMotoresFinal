@@ -10,6 +10,9 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private float _range = 50f;
     [SerializeField] private float _fireCooldown = 0.3f;
     [SerializeField] private float _nextFireTime = 0f;
+    private Animator _animator;
+    private Vector3 _startPosition;
+    private Quaternion _startRotation;
     public Camera cam;
 
     private void OnEnable()
@@ -21,6 +24,8 @@ public class PlayerShooting : MonoBehaviour
     {
         if (UIManager.instance != null) { UIManager.instance._isUsingAGun = false; }
         _shootingLight.SetActive(false);
+        transform.localPosition = _startPosition;
+        transform.localRotation = _startRotation;
     }
 
     private void Update()
@@ -34,6 +39,12 @@ public class PlayerShooting : MonoBehaviour
             ShootRay();
             ShootingEffects();
         }
+    }
+    private void Awake()
+    {
+        _animator = GetComponent<Animator>();
+        _startPosition = transform.localPosition;
+        _startRotation = transform.localRotation;
     }
 
     private void ShootRay()
@@ -63,6 +74,7 @@ public class PlayerShooting : MonoBehaviour
         AudioManager.instancia.ReproduceSound("shoot_fired");
         _shootingLight.SetActive(true);
         Invoke(nameof(HideLight), 0.1f);
+        _animator.SetTrigger("Shoot");
     }
 
     private void HideLight()
