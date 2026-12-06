@@ -13,6 +13,7 @@ public class PlayerShooting : MonoBehaviour
     private Animator _animator;
     private Vector3 _startPosition;
     private Quaternion _startRotation;
+    private MouseLook _mouseLook;
     public Camera cam;
 
     private void OnEnable()
@@ -43,6 +44,7 @@ public class PlayerShooting : MonoBehaviour
     private void Awake()
     {
         _animator = GetComponent<Animator>();
+        _mouseLook = cam.GetComponent<MouseLook>();
         _startPosition = transform.localPosition;
         _startRotation = transform.localRotation;
     }
@@ -71,6 +73,7 @@ public class PlayerShooting : MonoBehaviour
 
     private void ShootingEffects()
     {
+        _mouseLook.AddRotationX(-5f);
         AudioManager.instancia.ReproduceSound("shoot_fired");
         _shootingLight.SetActive(true);
         Invoke(nameof(HideLight), 0.1f);

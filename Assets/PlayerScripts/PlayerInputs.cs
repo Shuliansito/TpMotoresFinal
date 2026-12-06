@@ -89,6 +89,15 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Zoom"",
+                    ""type"": ""Button"",
+                    ""id"": ""5a5b2d40-2169-4fc9-a297-04107c5e11da"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -287,6 +296,28 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0fefa36f-4b50-4832-96f1-3af7eb986194"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Zoom"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1f321991-cc29-4837-a3e1-508ea257d223"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Zoom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -981,6 +1012,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         m_MainMovement_Shoot = m_MainMovement.FindAction("Shoot", throwIfNotFound: true);
         m_MainMovement_Crouch = m_MainMovement.FindAction("Crouch", throwIfNotFound: true);
         m_MainMovement_Jump = m_MainMovement.FindAction("Jump", throwIfNotFound: true);
+        m_MainMovement_Zoom = m_MainMovement.FindAction("Zoom", throwIfNotFound: true);
         // Pause Menu
         m_PauseMenu = asset.FindActionMap("Pause Menu", throwIfNotFound: true);
         m_PauseMenu_PauseMenu = m_PauseMenu.FindAction("Pause Menu", throwIfNotFound: true);
@@ -1069,6 +1101,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_MainMovement_Shoot;
     private readonly InputAction m_MainMovement_Crouch;
     private readonly InputAction m_MainMovement_Jump;
+    private readonly InputAction m_MainMovement_Zoom;
     public struct MainMovementActions
     {
         private @PlayerInputs m_Wrapper;
@@ -1080,6 +1113,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         public InputAction @Shoot => m_Wrapper.m_MainMovement_Shoot;
         public InputAction @Crouch => m_Wrapper.m_MainMovement_Crouch;
         public InputAction @Jump => m_Wrapper.m_MainMovement_Jump;
+        public InputAction @Zoom => m_Wrapper.m_MainMovement_Zoom;
         public InputActionMap Get() { return m_Wrapper.m_MainMovement; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1110,6 +1144,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
+            @Zoom.started += instance.OnZoom;
+            @Zoom.performed += instance.OnZoom;
+            @Zoom.canceled += instance.OnZoom;
         }
 
         private void UnregisterCallbacks(IMainMovementActions instance)
@@ -1135,6 +1172,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
+            @Zoom.started -= instance.OnZoom;
+            @Zoom.performed -= instance.OnZoom;
+            @Zoom.canceled -= instance.OnZoom;
         }
 
         public void RemoveCallbacks(IMainMovementActions instance)
@@ -1365,6 +1405,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         void OnShoot(InputAction.CallbackContext context);
         void OnCrouch(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
+        void OnZoom(InputAction.CallbackContext context);
     }
     public interface IPauseMenuActions
     {

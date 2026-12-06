@@ -5,7 +5,7 @@ public class ZombieSpawner : MonoBehaviour
 {
     public static bool IsNight;
 
-    [SerializeField] private GameObject _zombiePrefab;
+    [SerializeField] private GameObject[] _zombiePrefab;
     [SerializeField] private float _spawnInterval = 5f;
     [SerializeField] private int _maxZombies = 5;
     [SerializeField] private float _spawnRadius = 2f;
@@ -51,9 +51,12 @@ public class ZombieSpawner : MonoBehaviour
 
     public void SpawnZombie()
     {
+        int random = Random.Range(0, 3);
+       // Debug.Log("Zombie Prefab: "+random);
         Vector2 offset = Random.insideUnitCircle * _spawnRadius;
         Vector3 position = transform.position + new Vector3(offset.x, 0f, offset.y);
-        Instantiate(_zombiePrefab, position, Quaternion.identity, transform);
+
+        Instantiate(_zombiePrefab[random], position, Quaternion.identity, transform);
     }
 
     public void KillAll()
