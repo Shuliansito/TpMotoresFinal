@@ -51,7 +51,7 @@ public class ZombieSpawner : MonoBehaviour
 
     public void SpawnZombie()
     {
-        int random = Random.Range(0, 3);
+        int random = Random.Range(0, 4);
        // Debug.Log("Zombie Prefab: "+random);
         Vector2 offset = Random.insideUnitCircle * _spawnRadius;
         Vector3 position = transform.position + new Vector3(offset.x, 0f, offset.y);

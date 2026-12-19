@@ -72,7 +72,7 @@ public class DebugTool : MonoBehaviour
         }
     }
 
-    void KillAllZombies()
+    public void KillAllZombies()
     {
         RefreshSpawners();
 

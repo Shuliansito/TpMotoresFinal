@@ -1,62 +1,87 @@
-
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+[System.Serializable]
+public class SaveData
+{
+    public float health;
+    public Vector3 position;
+}
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField]
     private GameObject player;
     [SerializeField]
-    private GameObject consumablePrefab;
-    [SerializeField]
-    private List<GameObject> lst_consumables=new();
-    [SerializeField]
-    private GameObject enemyPrefab;
-    private List<GameObject> lst_enemies=new();
     private PlayerMovement pm;
+    private DebugTool dt;
+    private static bool creado;
 
+    private string SavePath => Path.Combine(Application.persistentDataPath, "save.txt");
 
     private void Awake()
     {
         InputSystem.settings.maxEventBytesPerUpdate = 0;
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 120;
     }
+
     private void Start()
     {
-        StartGame(1);
         pm = player.GetComponent<PlayerMovement>();
+        dt = player.GetComponent<DebugTool>();
+
+        if (!LoadGame()) { StartGame(); }
     }
+
     private void Update()
     {
-        
-        if(pm.PlayerHealth<=0) { pm.playerClass.ResetStats(); StartGame(1); }
+        if (pm.PlayerHealth <= 0) { pm.playerClass.ResetStats(); dt.KillAllZombies(); StartGame(); }
+
+        if (Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame) { Debug.Log("[Game Manager] Data Saved");  SaveGame(); }
     }
 
-    /// <summary>
-    /// Start game in given level
-    /// </summary>
-    /// <param name="level"></param>
-    public void StartGame(int level)
+    public void StartGame()
     {
-        //Starting
-        player.transform.position = new Vector3(43f, 3f, 20f);
+        player.transform.position = new Vector3(467f, 7f, 462f);
+    }
 
-        foreach(GameObject item in lst_consumables)
+    public void SaveGame()
+    {
+        SaveData data = new SaveData();
+        data.health = pm.playerClass.GetHealth();
+        data.position = player.transform.position;
+
+        File.WriteAllText(SavePath, JsonUtility.ToJson(data));
+    }
+
+    public bool LoadGame()
+    {
+        if (!File.Exists(SavePath)) { return false; }
+
+        SaveData data;
+
+        try
         {
-            Destroy(item);
-            
+            data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
         }
-        foreach (GameObject item in lst_enemies)
+        catch (System.ArgumentException)
         {
-            Destroy(item);
-
+            return false;
         }
 
-        lst_consumables.Add(Instantiate(consumablePrefab, new Vector3(1.6f, 1.1f, 7.5f), Quaternion.identity));
-        lst_consumables.Add(Instantiate(consumablePrefab, new Vector3(0.5f, 1.1f, 7.5f), Quaternion.identity));
-        lst_enemies.Add(Instantiate(enemyPrefab, new Vector3(5f, 1.1f, 9f), Quaternion.identity));
-        lst_enemies.Add(Instantiate(enemyPrefab, new Vector3(5f, 1.1f, 5f), Quaternion.identity));
+        player.transform.position = data.position;
+        SetHealth(data.health);
+        return true;
+    }
 
+    private void SetHealth(float value)
+    {
+        float difference = value - pm.playerClass.GetHealth();
 
+        if (difference < 0f) { pm.playerClass.Hurt(-difference); }
+        else if (difference > 0f) { pm.playerClass.Healing(difference); }
     }
 }

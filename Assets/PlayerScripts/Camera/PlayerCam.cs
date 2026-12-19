@@ -31,6 +31,10 @@ public class MouseLook : MonoBehaviour
             Vector2 stickLook = Vector2.zero;
             if (Gamepad.current != null)
                 stickLook = Gamepad.current.rightStick.ReadValue();
+            if (stickLook != Vector2.zero)
+            {
+                Debug.Log(Gamepad.current.displayName + " " + stickLook);
+            }
 
             float stickX = stickLook.x * stickSensitivity * Time.deltaTime;
             float stickY = stickLook.y * stickSensitivity * Time.deltaTime;

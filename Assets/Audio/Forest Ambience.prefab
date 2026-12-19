@@ -59,7 +59,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 24c59e6a0691eaa4ab7ddf4e14e3e9dc, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.536
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0

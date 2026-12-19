@@ -21,6 +21,7 @@ public class JumpLogic : MonoBehaviour
     {
         if (jumpInputAction.action.WasPressedThisFrame() && _playerMovement.IsGrounded()&&_playerMovement.PlayerStamina>=25 )
         {
+            Debug.Log("Saltando");
             float jumpSpeed = Mathf.Sqrt(_jumpHeight * -2f * Physics.gravity.y);
             rb.velocity = new Vector3(rb.velocity.x, jumpSpeed, rb.velocity.z);
             _playerMovement.playerClass.UpdateStamina(-_energyWaste);

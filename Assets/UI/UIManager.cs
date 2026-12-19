@@ -120,26 +120,34 @@ public class UIManager : MonoBehaviour
 
         #region Oxigen
 
-        if (_oxigenSlider.value != _lastOxigen)
+        if (Time.timeSinceLevelLoad < 1f)
         {
-            OxigenTimer = 5.0f;
-            OxigenSliderGO.SetActive(true);
-        }
-
-        if (_underWater.IsUnderWater)
-        {
-            OxigenSliderGO.SetActive(true);
-        }
-        else if (OxigenTimer > 0)
-        {
-            OxigenTimer -= Time.deltaTime;
+            OxigenSliderGO.SetActive(false);
+            _lastOxigen = _oxigenSlider.value;
         }
         else
         {
-            OxigenSliderGO.SetActive(false);
-        }
+            if (_oxigenSlider.value != _lastOxigen)
+            {
+                OxigenTimer = 5.0f;
+                OxigenSliderGO.SetActive(true);
+            }
 
-        _lastOxigen = _oxigenSlider.value;
+            if (_underWater.IsUnderWater)
+            {
+                OxigenSliderGO.SetActive(true);
+            }
+            else if (OxigenTimer > 0)
+            {
+                OxigenTimer -= Time.deltaTime;
+            }
+            else
+            {
+                OxigenSliderGO.SetActive(false);
+            }
+
+            _lastOxigen = _oxigenSlider.value;
+        }
 
         #endregion
 
@@ -186,6 +194,7 @@ public class UIManager : MonoBehaviour
 
     public void OnExit()
     {
+
         SceneManager.LoadScene(sceneName: "MainMenu");
     }
 }

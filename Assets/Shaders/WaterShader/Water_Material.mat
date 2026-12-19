@@ -38,10 +38,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FoamAmount: 2
-    - _FoamCutOff: 1
-    - _FoamScale: 300
-    - _FoamSpeed: 0.2
+    - _FoamAmount: 2.4
+    - _FoamCutOff: 0.9
+    - _FoamScale: 100
+    - _FoamSpeed: 0.09
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReflectionSpeed: 0.1
@@ -50,7 +50,7 @@ Material:
     - _Water_Depth: 8
     m_Colors:
     - _Depth_Water: {r: 0, g: 0.07538503, b: 0.8117647, a: 0.39215687}
-    - _FoamColor: {r: 1, g: 1, b: 1, a: 0.5882353}
+    - _FoamColor: {r: 1, g: 1, b: 1, a: 0.5803922}
     - _Shallow_Water: {r: 0.003915994, g: 0.5515241, b: 0.8301887, a: 0.19607843}
   m_BuildTextureStacks: []
 --- !u!114 &4329382459858745731
