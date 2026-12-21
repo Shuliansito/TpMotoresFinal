@@ -89,6 +89,8 @@ public class PlayerMovement : MonoBehaviour
     #endregion
     public GameObject ManhatanTest;
     public GameObject player;
+
+    public bool[] _artifacts;
     void Awake()
     {
         InputSystem.FlushDisconnectedDevices();

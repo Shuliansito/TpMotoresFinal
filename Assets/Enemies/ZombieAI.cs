@@ -11,6 +11,7 @@ public class ZombieAI : MonoBehaviour
     [SerializeField] private float _attackDamage = 10f;
     [SerializeField] private float _attackCooldown = 1.5f;
 
+
     [SerializeField] private bool Debugging=true;
     private NavMeshAgent _agent;
     private PlayerMovement _player;
@@ -70,4 +71,5 @@ public class ZombieAI : MonoBehaviour
             _attackTimer = _attackCooldown;
         }
     }
+
 }

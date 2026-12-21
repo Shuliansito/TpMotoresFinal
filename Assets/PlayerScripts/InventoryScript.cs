@@ -6,6 +6,7 @@ public class InventoryItem
 {
     public string name;
     public bool isGun;
+    public bool isFireGun;
     public GameObject item;
     public GameObject button;
     public bool unlocked;
@@ -68,6 +69,7 @@ public class InventoryScript : MonoBehaviour
         if (UIManager.instance != null)
         {
             UIManager.instance._isUsingAGun = index >= 0 && _items[index].isGun;
+            UIManager.instance._isUsingAFireGun = index >= 0 && _items[index].isFireGun;
         }
     }
 

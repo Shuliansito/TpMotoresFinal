@@ -8,6 +8,7 @@ public class SaveData
 {
     public float health;
     public Vector3 position;
+    public bool[] artifacts;
 }
 
 public class GameManager : MonoBehaviour
@@ -26,6 +27,7 @@ public class GameManager : MonoBehaviour
         InputSystem.settings.maxEventBytesPerUpdate = 0;
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 120;
+        ArtifactPickup.Collected = 0;
     }
 
     private void Start()
@@ -40,7 +42,7 @@ public class GameManager : MonoBehaviour
     {
         if (pm.PlayerHealth <= 0) { pm.playerClass.ResetStats(); dt.KillAllZombies(); StartGame(); }
 
-        if (Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame) { Debug.Log("[Game Manager] Data Saved");  SaveGame(); }
+        if (Keyboard.current != null && Keyboard.current.f2Key.wasPressedThisFrame) { Debug.Log("[Game Manager] Data Saved"); SaveGame(); }
     }
 
     public void StartGame()
@@ -53,6 +55,12 @@ public class GameManager : MonoBehaviour
         SaveData data = new SaveData();
         data.health = pm.playerClass.GetHealth();
         data.position = player.transform.position;
+        data.artifacts = new bool[pm._artifacts.Length];
+
+        for (int i = 0; i < pm._artifacts.Length; i++)
+        {
+            data.artifacts[i] = pm._artifacts[i];
+        }
 
         File.WriteAllText(SavePath, JsonUtility.ToJson(data));
     }
@@ -74,7 +82,25 @@ public class GameManager : MonoBehaviour
 
         player.transform.position = data.position;
         SetHealth(data.health);
+        LoadArtifacts(data);
         return true;
+    }
+
+    private void LoadArtifacts(SaveData data)
+    {
+        if (data.artifacts == null) { return; }
+
+        JumpLogic jump = player.GetComponent<JumpLogic>();
+
+        foreach (ArtifactPickup pickup in FindObjectsOfType<ArtifactPickup>())
+        {
+            int index = pickup.Index;
+
+            if (index >= 0 && index < data.artifacts.Length && data.artifacts[index])
+            {
+                pickup.Collect(pm, jump);
+            }
+        }
     }
 
     private void SetHealth(float value)

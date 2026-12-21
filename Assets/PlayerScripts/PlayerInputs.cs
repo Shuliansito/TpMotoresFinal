@@ -98,6 +98,15 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Reload"",
+                    ""type"": ""Button"",
+                    ""id"": ""a4562131-f9cb-4d0d-9ede-309589afa5f6"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -318,6 +327,28 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Zoom"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f2bd50cb-7008-4c9e-bfff-f385afb0a211"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Reload"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d227b906-5e95-4e76-b5f4-2aaf62051d91"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Reload"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1013,6 +1044,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         m_MainMovement_Crouch = m_MainMovement.FindAction("Crouch", throwIfNotFound: true);
         m_MainMovement_Jump = m_MainMovement.FindAction("Jump", throwIfNotFound: true);
         m_MainMovement_Zoom = m_MainMovement.FindAction("Zoom", throwIfNotFound: true);
+        m_MainMovement_Reload = m_MainMovement.FindAction("Reload", throwIfNotFound: true);
         // Pause Menu
         m_PauseMenu = asset.FindActionMap("Pause Menu", throwIfNotFound: true);
         m_PauseMenu_PauseMenu = m_PauseMenu.FindAction("Pause Menu", throwIfNotFound: true);
@@ -1102,6 +1134,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_MainMovement_Crouch;
     private readonly InputAction m_MainMovement_Jump;
     private readonly InputAction m_MainMovement_Zoom;
+    private readonly InputAction m_MainMovement_Reload;
     public struct MainMovementActions
     {
         private @PlayerInputs m_Wrapper;
@@ -1114,6 +1147,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         public InputAction @Crouch => m_Wrapper.m_MainMovement_Crouch;
         public InputAction @Jump => m_Wrapper.m_MainMovement_Jump;
         public InputAction @Zoom => m_Wrapper.m_MainMovement_Zoom;
+        public InputAction @Reload => m_Wrapper.m_MainMovement_Reload;
         public InputActionMap Get() { return m_Wrapper.m_MainMovement; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1147,6 +1181,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @Zoom.started += instance.OnZoom;
             @Zoom.performed += instance.OnZoom;
             @Zoom.canceled += instance.OnZoom;
+            @Reload.started += instance.OnReload;
+            @Reload.performed += instance.OnReload;
+            @Reload.canceled += instance.OnReload;
         }
 
         private void UnregisterCallbacks(IMainMovementActions instance)
@@ -1175,6 +1212,9 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
             @Zoom.started -= instance.OnZoom;
             @Zoom.performed -= instance.OnZoom;
             @Zoom.canceled -= instance.OnZoom;
+            @Reload.started -= instance.OnReload;
+            @Reload.performed -= instance.OnReload;
+            @Reload.canceled -= instance.OnReload;
         }
 
         public void RemoveCallbacks(IMainMovementActions instance)
@@ -1406,6 +1446,7 @@ public partial class @PlayerInputs: IInputActionCollection2, IDisposable
         void OnCrouch(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
         void OnZoom(InputAction.CallbackContext context);
+        void OnReload(InputAction.CallbackContext context);
     }
     public interface IPauseMenuActions
     {

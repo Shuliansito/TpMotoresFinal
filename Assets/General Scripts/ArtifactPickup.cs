@@ -11,36 +11,56 @@ public class ArtifactPickup : MonoBehaviour
 
     private bool _picked;
 
+    public int Index
+    {
+        get
+        {
+            string artifactName = gameObject.name;
+
+            if (artifactName.StartsWith("Velocidad")) { return 0; }
+            if (artifactName.StartsWith("Salto")) { return 1; }
+            if (artifactName.StartsWith("Pulmones")) { return 2; }
+
+            return -1;
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (_picked) { return; }
-
         PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
-        JumpLogic _player = other.GetComponentInParent<JumpLogic>();
 
         if (player == null) { return; }
 
+        Collect(player, other.GetComponentInParent<JumpLogic>());
+    }
+
+    public void Collect(PlayerMovement player, JumpLogic jump)
+    {
+        if (_picked) { return; }
+
         _picked = true;
-        ApplyPower(player,_player);
+        ApplyPower(player, jump);
         Collected++;
         Destroy(gameObject);
     }
 
     private void ApplyPower(PlayerMovement player, JumpLogic jump)
     {
-        string artifactName = gameObject.name;
+        switch (Index)
+        {
+            case 0:
+                player.AddSpeed(_speedBonus);
+                break;
+            case 1:
+                jump.AddJump(_jumpBonus);
+                break;
+            case 2:
+                player.ReduceStaminaDrain(_lungsBonus);
+                break;
+            default:
+                return;
+        }
 
-        if (artifactName.StartsWith("Velocidad"))
-        {
-            player.AddSpeed(_speedBonus);
-        }
-        else if (artifactName.StartsWith("Salto"))
-        {
-            jump.AddJump(_jumpBonus);
-        }
-        else if (artifactName.StartsWith("Pulmones"))
-        {
-            player.ReduceStaminaDrain(_lungsBonus);
-        }
+        player._artifacts[Index] = true;
     }
 }

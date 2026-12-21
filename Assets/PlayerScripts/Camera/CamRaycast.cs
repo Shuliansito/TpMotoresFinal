@@ -18,27 +18,24 @@ public class CamRaycast : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, 1.5f, m_Interactable))
         {
-            ChangeCrossHair(true);
+            //ChangeCrossHair(true);
             Debug.Log("Interacting");
             if (Interact.action.WasPressedThisFrame())
             {
-               IInteracrable I_Interact = hit.collider.GetComponent<IInteracrable>();
+                IInteracrable I_Interact = hit.collider.GetComponent<IInteracrable>();
                 if (I_Interact != null)
                 {
                     I_Interact.WasInteracted();
                 }
-                
+
                 Debug.Log("Interact");
 
             }
         }
-        else { ChangeCrossHair(false); }
+        else
+        { //ChangeCrossHair(false); }
 
-    }
+        }
 
-    private void ChangeCrossHair(bool canInteract)
-    {
-        _dotCrosshair.SetActive(!canInteract);
-        _interactCrosshair.SetActive(canInteract);
     }
 }

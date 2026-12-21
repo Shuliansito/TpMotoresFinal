@@ -1,6 +1,8 @@
 
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,9 +17,13 @@ public class UIManager : MonoBehaviour
     [Header("Inventory HUD")]
     [SerializeField] private GameObject _shootingCrosshair;
     [SerializeField] public bool _isUsingAGun;
+    [SerializeField] public bool _isUsingAFireGun;
 
 
+    [Header("UI")]
     [SerializeField] private GameObject _playerGO;
+    [SerializeField] private GameObject _ammoDisplayGO;
+    [SerializeField] private TextMeshProUGUI _ammoTXT;
     public InputActionReference _pauseMenu;
     public bool _isPaused;
     public GameObject pauseUI;
@@ -66,6 +72,7 @@ public class UIManager : MonoBehaviour
     private void Update()
     {
         _shootingCrosshair.SetActive(_isUsingAGun);
+        _ammoDisplayGO.SetActive(_isUsingAFireGun);
         if (_pauseMenu.action.WasPressedThisFrame())
         {
             UnityEngine.Debug.Log("Escape/Home apretado");
@@ -169,6 +176,10 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void UpdateAmmoUI(int newAmmo,int maxAmmo, int notInChamberAmmo)
+    {
+        _ammoTXT.text = (newAmmo.ToString()+"+"+notInChamberAmmo.ToString()+"/"+maxAmmo.ToString());
+    }
     private void UpdateCursorState()
     {
         _isPaused = !_isPaused;

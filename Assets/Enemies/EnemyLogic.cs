@@ -14,6 +14,8 @@ public class EnemyLogic : MonoBehaviour
     [SerializeField] private int detectionRange=5;
     [SerializeField] private bool playerIsOnRange = false;
 
+
+    
     private void Awake()
     {
         detectionRange = Random.Range(5, 10);

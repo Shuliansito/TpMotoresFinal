@@ -13,6 +13,7 @@ public class ZombieHealth : MonoBehaviour
 
         if (_health <= 0f)
         {
+            ZombieLoot.Instance.DropItem(transform);
             Destroy(gameObject);
         }
     }

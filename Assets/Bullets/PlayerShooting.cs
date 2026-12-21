@@ -4,10 +4,16 @@ using UnityEngine.InputSystem;
 
 public class PlayerShooting : MonoBehaviour
 {
+    public static PlayerShooting instance;
     [SerializeField] private InputActionReference Shoot;
+    [SerializeField] private InputActionReference Reload;
+    [SerializeField] private bool _isReloading;
     [SerializeField] private GameObject _shootingLight;
     [SerializeField] private float _damage = 25f;
     [SerializeField] private float _range = 50f;
+    [SerializeField] public int _currentAmmo = 12;
+    [SerializeField] public int _AvailableAmmo = 12;
+    [SerializeField] public int _maxAmmo = 12;
     [SerializeField] private float _fireCooldown = 0.3f;
     [SerializeField] private float _nextFireTime = 0f;
     private Animator _animator;
@@ -18,27 +24,37 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnEnable()
     {
-        if (UIManager.instance != null) { UIManager.instance._isUsingAGun = true; }
+        if (UIManager.instance != null)
+        {
+            UIManager.instance._isUsingAGun = true;
+            UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+        }
     }
-
     private void OnDisable()
     {
         if (UIManager.instance != null) { UIManager.instance._isUsingAGun = false; }
         _shootingLight.SetActive(false);
         transform.localPosition = _startPosition;
         transform.localRotation = _startRotation;
+        _isReloading=false;
     }
-
     private void Update()
     {
+        if (_isReloading) return;
         if (Time.timeScale == 0f) return;
         DetectarErrores();
+        if (Reload.action.WasPressedThisFrame() && _currentAmmo != _maxAmmo) 
+        {
+            Debug.Log("Reloading");
+            StartReload(); 
+        }
 
-        if (Shoot.action.WasPressedThisFrame() && Time.time >= _nextFireTime)
+        if (Shoot.action.WasPressedThisFrame() && _currentAmmo != 0 && Time.time >= _nextFireTime)
         {
             _nextFireTime = Time.time + _fireCooldown;
             ShootRay();
             ShootingEffects();
+            UpdateAmmunition();
         }
     }
     private void Awake()
@@ -47,8 +63,8 @@ public class PlayerShooting : MonoBehaviour
         _mouseLook = cam.GetComponent<MouseLook>();
         _startPosition = transform.localPosition;
         _startRotation = transform.localRotation;
+        instance = this;
     }
-
     private void ShootRay()
     {
         Ray ray = cam.ViewportPointToRay(new Vector3(.5f, .5f, 0));
@@ -70,7 +86,6 @@ public class PlayerShooting : MonoBehaviour
             DebugCF.DrawDistance(ray.origin, ray.origin + ray.direction * _range, Color.yellow, 1f);
         }
     }
-
     private void ShootingEffects()
     {
         _mouseLook.AddRotationX(-5f);
@@ -79,15 +94,57 @@ public class PlayerShooting : MonoBehaviour
         Invoke(nameof(HideLight), 0.1f);
         _animator.SetTrigger("Shoot");
     }
-
     private void HideLight()
     {
         _shootingLight.SetActive(false);
     }
-
     private void DetectarErrores()
     {
         if (Shoot == null) { Debug.LogError("'Shoot' Input reference not found"); }
         if (cam == null) { Debug.LogError("'cam' Camera not found"); }
     }
-}   
+    private void UpdateAmmunition()
+    {
+        _currentAmmo--;
+        _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+    }
+    public void AddAmmo(int v)
+    {
+        _currentAmmo += v;
+        _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+    }
+    public void AddAvailableAmmo(int v)
+    {
+        _AvailableAmmo += v;
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+    }
+    private void ReloadAmmo()
+    {
+        int oldAmmo=_currentAmmo;
+        _currentAmmo +=_AvailableAmmo;
+        _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
+        int difference=_currentAmmo - oldAmmo;
+        _AvailableAmmo-=difference;
+
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+    }
+
+
+
+    private void StartReload()
+    {
+        if (_isReloading) { return; }
+        if (_currentAmmo >= _maxAmmo || _AvailableAmmo <= 0) { return; }
+
+        _isReloading = true;
+        _animator.SetTrigger("Reload");
+    }
+
+    public void FinishReload()
+    {
+        ReloadAmmo();
+        _isReloading = false;
+    }
+}

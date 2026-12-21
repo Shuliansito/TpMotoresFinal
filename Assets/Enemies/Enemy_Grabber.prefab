@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: -1857309125161545435}
   - component: {fileID: 7258566220018652946}
   - component: {fileID: 8450484274520519277}
+  - component: {fileID: 8990506021661083265}
   m_Layer: 0
   m_Name: Enemy_Grabber
   m_TagString: Untagged
@@ -299,6 +300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _health: 100
+  _invulnerable: 0
 --- !u!114 &8450484274520519277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,6 +318,24 @@ MonoBehaviour:
   _stopDistance: 1.5
   _releaseCooldown: 5
   _isGrabbing: 0
+--- !u!114 &8990506021661083265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6921293442389295504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bf5640b90b775844b8017daf0698025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HealingPrefab: {fileID: 6679213002399632578, guid: caf0e9c44b5e9474cb4181e571cc73f1,
+    type: 3}
+  AmmoPrefab: {fileID: 5361208633983440805, guid: 37fcf0333a6a7ce4e8e3607d60bad55e,
+    type: 3}
+  StaminaPrefab: {fileID: 3092388925555087735, guid: a60a7c9d1190e304486e76b7e986a2d9,
+    type: 3}
 --- !u!1 &8257559478297880261
 GameObject:
   m_ObjectHideFlags: 0
