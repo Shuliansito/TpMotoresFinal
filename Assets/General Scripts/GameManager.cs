@@ -7,12 +7,15 @@ using UnityEngine.InputSystem;
 public class SaveData
 {
     public float health;
+    public float ammo;
+    public float availableAmmo;
     public Vector3 position;
     public bool[] artifacts;
 }
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
     [SerializeField]
     private GameObject player;
     [SerializeField]
@@ -24,6 +27,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
         InputSystem.settings.maxEventBytesPerUpdate = 0;
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 120;
@@ -56,6 +60,8 @@ public class GameManager : MonoBehaviour
         data.health = pm.playerClass.GetHealth();
         data.position = player.transform.position;
         data.artifacts = new bool[pm._artifacts.Length];
+        data.ammo=PlayerShooting.instance._currentAmmo;
+        data.availableAmmo=PlayerShooting.instance._availableAmmo;
 
         for (int i = 0; i < pm._artifacts.Length; i++)
         {
@@ -83,6 +89,8 @@ public class GameManager : MonoBehaviour
         player.transform.position = data.position;
         SetHealth(data.health);
         LoadArtifacts(data);
+        PlayerShooting.instance._currentAmmo = (int)data.ammo;
+        PlayerShooting.instance._availableAmmo = (int)data.availableAmmo;
         return true;
     }
 

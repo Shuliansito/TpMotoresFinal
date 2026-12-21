@@ -11,8 +11,8 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] private GameObject _shootingLight;
     [SerializeField] private float _damage = 25f;
     [SerializeField] private float _range = 50f;
-    [SerializeField] public int _currentAmmo = 12;
-    [SerializeField] public int _AvailableAmmo = 12;
+    [SerializeField] public int _currentAmmo{get; set;}
+    [SerializeField] public int _availableAmmo {get; set;}
     [SerializeField] public int _maxAmmo = 12;
     [SerializeField] private float _fireCooldown = 0.3f;
     [SerializeField] private float _nextFireTime = 0f;
@@ -27,7 +27,7 @@ public class PlayerShooting : MonoBehaviour
         if (UIManager.instance != null)
         {
             UIManager.instance._isUsingAGun = true;
-            UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+            UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _availableAmmo);
         }
     }
     private void OnDisable()
@@ -107,28 +107,28 @@ public class PlayerShooting : MonoBehaviour
     {
         _currentAmmo--;
         _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
-        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _availableAmmo);
     }
     public void AddAmmo(int v)
     {
         _currentAmmo += v;
         _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
-        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _availableAmmo);
     }
     public void AddAvailableAmmo(int v)
     {
-        _AvailableAmmo += v;
-        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+        _availableAmmo += v;
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _availableAmmo);
     }
     private void ReloadAmmo()
     {
         int oldAmmo=_currentAmmo;
-        _currentAmmo +=_AvailableAmmo;
+        _currentAmmo +=_availableAmmo;
         _currentAmmo = (int)MathCF.Clamp(_currentAmmo, 0f, _maxAmmo);
         int difference=_currentAmmo - oldAmmo;
-        _AvailableAmmo-=difference;
+        _availableAmmo-=difference;
 
-        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _AvailableAmmo);
+        UIManager.instance.UpdateAmmoUI(_currentAmmo, _maxAmmo, _availableAmmo);
     }
 
 
@@ -136,7 +136,7 @@ public class PlayerShooting : MonoBehaviour
     private void StartReload()
     {
         if (_isReloading) { return; }
-        if (_currentAmmo >= _maxAmmo || _AvailableAmmo <= 0) { return; }
+        if (_currentAmmo >= _maxAmmo || _availableAmmo <= 0) { return; }
 
         _isReloading = true;
         _animator.SetTrigger("Reload");

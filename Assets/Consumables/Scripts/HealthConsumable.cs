@@ -12,7 +12,9 @@ public class HealthConsumable : MonoBehaviour
         {
             PlayerMovement _pm = other.GetComponent<PlayerMovement>();
             _pm.playerClass.Healing((float)Random.Range(_minDrop, _maxDrop));
+            AudioManager.instancia.ReproduceSound("health_pickup");
             Destroy(gameObject);
+
         }
 
     }

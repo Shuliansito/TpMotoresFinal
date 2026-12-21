@@ -65,6 +65,7 @@ public class PlayerClass
         }
         else { UnityEngine.Debug.LogWarning("[Hurting Method] Damage parameter is lower than 0, dm: " + dm); }
             health = Mathf.Clamp(health, 0.0f, 100.0f);
+        AudioManager.instancia.ReproduceSound("hurt_" + Random.Range(1, 4).ToString());
     }
     /// <summary>
     /// Ensures that the current health value remains within the valid range of 0 to 100.

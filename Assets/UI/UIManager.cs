@@ -205,7 +205,7 @@ public class UIManager : MonoBehaviour
 
     public void OnExit()
     {
-
+        GameManager.instance.SaveGame();
         SceneManager.LoadScene(sceneName: "MainMenu");
     }
 }

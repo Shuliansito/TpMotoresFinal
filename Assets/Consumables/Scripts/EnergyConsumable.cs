@@ -12,6 +12,7 @@ public class EnergyConsumable : MonoBehaviour
         {
             PlayerMovement _pm = other.GetComponent<PlayerMovement>();
             _pm.playerClass.UpdateStamina((float)Random.Range(_minDrop,_maxDrop));
+            AudioManager.instancia.ReproduceSound("energy_pickup");
             Destroy(gameObject);
         }
         

@@ -11,8 +11,8 @@ public class AmmoConsumable : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("AAA");
             PlayerShooting.instance.AddAvailableAmmo(Random.Range(_minDrop, _maxDrop));
+            AudioManager.instancia.ReproduceSound("ammo_pickup");
             Destroy(gameObject);
         }
 
